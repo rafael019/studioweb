@@ -55,15 +55,3 @@ function num_itens_blog($query)
     }
 }
 add_action('pre_get_posts', 'num_itens_blog', 1);
-
-
-// Shortcodes para mostrar telefone na página de contato
-function mostra_telefone()
-{
-    // Função para verificar se está acessando celular
-    if (wp_is_mobile()) {
-        $resultado = '<div class="telefone"><p>Ligue agora: <a href="tel:1535322163">(15)3532-2163 </a></p></div>';
-    }
-    return $resultado;
-}
-add_shortcode('meutelefone', 'mostra_telefone');
