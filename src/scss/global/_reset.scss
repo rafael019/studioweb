@@ -1,18 +1,13 @@
-/*
-Descrição: Folha de estilos criada para o curso "Criando Temas Customizados com WordPress"
-Autor: Marcelo Vieira
-Homepage: http://www.websitesmaringa.com.br
-*/
-/* Google Fonts */
-@import url('https://fonts.googleapis.com/css?family=Oswald');
-@import url('https://fonts.googleapis.com/css?family=Lato');
-
 body {
-  font: 16px/1.6 'Oswald', sans-serif;
+  font:
+    16px/1.6 'Oswald',
+    sans-serif;
 }
 
 body p {
-  font: 16px/1.6 'Lato', sans-serif;
+  font:
+    16px/1.6 'Lato',
+    sans-serif;
 }
 
 h1 {
@@ -118,7 +113,7 @@ h4 {
 }
 
 .servicos .servicos-img img {
-  border: 15px solid #FFF;
+  border: 15px solid #fff;
 }
 
 /* Meio */
@@ -153,7 +148,7 @@ h4 {
   height: auto;
 }
 
-.barra-lateral .wpcf7 input:not([type=submit]),
+.barra-lateral .wpcf7 input:not([type='submit']),
 .barra-lateral .wpcf7 textarea {
   width: 100%;
 }
@@ -248,19 +243,19 @@ footer {
   margin-bottom: 30px;
 }
 
-.arquivo>p {
+.arquivo > p {
   margin-bottom: 15px;
   font-weight: bold;
 }
 
-.arquivo>h1 {
+.arquivo > h1 {
   border-bottom: 1px dashed #ccc;
   margin-bottom: 5px;
   padding: 15px 0;
 }
 
-.conteudo>.container .page,
-main>.container .post {
+.conteudo > .container .page,
+main > .container .post {
   margin: 40px 0;
 }
 
