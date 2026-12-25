@@ -1,6 +1,6 @@
 <?php
 // Incluindo arquivo costumizer
-require get_template_directory() . '/inc/customizer.php';
+require get_template_directory() . '/core/customizer.php';
 // Funções para Limpar o Header
 remove_action('wp_head', 'rsd_link');
 remove_action('wp_head', 'wlwmanifest_link');
@@ -15,24 +15,23 @@ remove_action('admin_print_styles', 'print_emoji_styles');
 // Função para carregar estilos e ecripts
 function carrega_scripts()
 {
-    wp_enqueue_style('bootstrap', get_template_directory_uri() . '/src/scss/bootstrap.min.css', array(), '3.3.7', 'all');
-    // Função carrega scripts JS
-    wp_enqueue_script('bootstrap-js', get_template_directory_uri() . '/src/js/bootstrap.min.js', array('jquery'), '3.3.7', true);
-    // Função que carrega estilos
-    wp_enqueue_style('template', get_template_directory_uri() . './src/scss/template.css', array(), '1.0', 'all');
-    wp_enqueue_script('template', get_template_directory_uri() . '/src/js/template.js', array(), null, true);
+    wp_enqueue_style('bootstrap', get_template_directory_uri() . '/dist/css/plugin.min.css', array(), null, 'all');
+    wp_enqueue_style('main', get_template_directory_uri() . '/dist/css/style.css', array(), null, 'all');
+
+    wp_enqueue_script('bootstrap-js', get_template_directory_uri() . '/dist/js/plugins.min.js', array('jquery'), null, true);
+    wp_enqueue_script('main', get_template_directory_uri() . '/dist/js/main.min.js', array(), null, true);
 }
 add_action('wp_enqueue_scripts', 'carrega_scripts');
 // Função para Menus
 register_nav_menus(
     array(
-        'meu_menu_principal' => 'Menu Principal',
+        'menu_topo' => 'Menu Principal',
         'menu_rodape' => 'Menu Rodapé',
     )
 );
 // Suportes para Tema
 // Customizar Fundo
-add_theme_support('custom-background');
+add_theme_support('title-tag');
 // Customizar Cabeçalho
 add_theme_support('custom-header');
 //Suporte a Thumbnail
@@ -41,8 +40,11 @@ add_theme_support('post-thumbnails');
 add_theme_support('post-formats', array('video', 'image'));
 // Suporte ao logo customizado
 add_theme_support('custom-logo', array(
-    'width'  => '200', // Largura do Logo
-    'height' => '110', // Altura do Logo
+    'width'  => '200',
+    'height' => '110',
+    'flex-height'          => true,
+    'flex-width'           => true,
+    'header-text'          => array('site-title', 'site-description'),
 ));
 // Suporte a Linguágem HTML5
 add_theme_support('html5', array('search-form'));
